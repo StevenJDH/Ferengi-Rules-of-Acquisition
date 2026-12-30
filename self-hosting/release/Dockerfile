@@ -1,7 +1,12 @@
 # Usage (from parent directory):
-#   docker build -f ./release/Dockerfile -t ferengi-rules .
-#   docker run --name ferengi-rules --rm -p 8080:80 ferengi-rules
-#   URL: http://localhost:8080
+#   Linux / Mac:
+#     docker build -f ./release/Dockerfile -t ferengi-rules --build-arg JEKYLL_BUILD_REVISION="$(git rev-parse HEAD)" .
+#     docker run --name ferengi-rules --rm -p 8080:80 ferengi-rules
+#     URL: http://localhost:8080
+#   Windows:
+#     for /f %i in ('git rev-parse HEAD') do docker build -f ./release/Dockerfile -t ferengi-rules --build-arg JEKYLL_BUILD_REVISION=%i .
+#     docker run --name ferengi-rules --rm -p 8080:80 ferengi-rules
+#     URL: http://localhost:8080
 
 # ================================
 #   Stage 1 – Build Jekyll site
@@ -19,6 +24,9 @@ COPY ./site/ .
 # GitHub Metadata requires using PAGES_REPO_NWO environment variables or 'repository' in _config.yml to
 # collect information about the repository like the description for the theme.
 ENV PAGES_REPO_NWO=StevenJDH/Ferengi-Rules-of-Acquisition
+
+# Use the release commit SHA. Without a revision, the service worker falls back to site.time.
+ARG JEKYLL_BUILD_REVISION=""
 
 # Build site into /site/_site
 RUN JEKYLL_ENV=production \

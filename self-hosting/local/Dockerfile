@@ -32,6 +32,10 @@ COPY ./site/ .
 # collect information about the repository like the description for the theme.
 ENV PAGES_REPO_NWO=StevenJDH/Ferengi-Rules-of-Acquisition
 
+# The mounted site has no .git directory. Let the service worker use site.time fall without git error for
+# its cache versioning needs.
+ENV JEKYLL_BUILD_REVISION=""
+
 EXPOSE 4000
 EXPOSE 35729
 

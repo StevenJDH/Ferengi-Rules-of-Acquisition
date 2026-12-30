@@ -31,10 +31,12 @@ stop: docker-down
 cleanup: FLAGS=--rmi all
 cleanup: docker-down
 
-# Build release using multi-stage Dockerfile.
+# Build release using multi-stage Dockerfile. Leaves the revision empty when Git is unavailable so
+# the service worker can fall back to the build timestamp.
 .PHONY: release
+release: GIT_SHA=$(shell git rev-parse --verify HEAD 2>$(if $(filter Windows_NT,$(OS)),NUL,/dev/null))
 release:
-	$(DOCKER) build -f ./release/Dockerfile -t $(PROJECT_NAME) .
+	$(DOCKER) build -f ./release/Dockerfile -t $(PROJECT_NAME) --build-arg JEKYLL_BUILD_REVISION=$(GIT_SHA) .
 
 # Start the built release.
 .PHONY: start-release
