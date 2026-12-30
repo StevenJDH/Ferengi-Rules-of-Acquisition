@@ -16,13 +16,15 @@
 <link rel="manifest" href="{{ '/assets/icons/site.webmanifest' | relative_url }}">
 <!-- Windows tiles -->
 <meta name="msapplication-config" content="{{ '/assets/icons/browserconfig.xml' | relative_url }}">
-<meta name="theme-color" content="#111111">
-<!-- Open Graph for social media extras -->
-<meta property="og:site_name" content="{{ page.title | default: site.title }}{% if site.tagline %} | {{ site.tagline }}{% endif %}" /><!-- override -->
+<meta name="theme-color" content="#2a2a29">
 <!-- Twitter extras -->
 <meta name="twitter:domain" content="stevenjdh.github.io">
 <meta name="twitter:url" content="{{ page.url | absolute_url }}">
+<!-- Provide twitter:description for jekyll-seo-tag versions prior to 2.9.0. -->
+{% capture seo_tags %}{% seo title=false %}{% endcapture -%}
+{% unless seo_tags contains 'name="twitter:description"' -%}
 <meta name="twitter:description" content="{{ page.description | default: site.description }}">
+{% endunless -%}
 <!-- Google / Search Engines -->
 <meta itemprop="name" content="{{ page.title | default: site.title }}"/>
 <meta itemprop="description" content="{{ page.description | default: site.description }}">
