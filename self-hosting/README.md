@@ -28,7 +28,7 @@ In this self-hosting section of the repository, there are two container-based pr
 * make CLI 3+ installed. Windows users can install from [here](https://gnuwin32.sourceforge.net/packages/make.htm), and add the bin folder to the system `PATH`.
 
 ## Usage
-All commands have been crafted to run from the root of the `self-hosting` directory, otherwise, they will fail without adjustments. A makefile has been provided to make, pun intended, working with the projects easier. The essential commands are highlighted below, but please review the makefile for any additional ones of interest.
+All commands have been crafted to run from the root of the `self-hosting` directory, otherwise, they will fail without adjustments. A makefile has been provided to make, pun intended, working with the projects easier. The essential commands are highlighted below, but using `make` or `make help` will show the full command list and their descriptions.
 
 ### Local project
 To spin up the development environment, use the following commands:
