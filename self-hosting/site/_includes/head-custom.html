@@ -20,9 +20,9 @@
 <!-- Twitter extras -->
 <meta name="twitter:domain" content="stevenjdh.github.io">
 <meta name="twitter:url" content="{{ page.url | absolute_url }}">
-<!-- Provide twitter:description for jekyll-seo-tag versions prior to 2.9.0. -->
 {% capture seo_tags %}{% seo title=false %}{% endcapture -%}
 {% unless seo_tags contains 'name="twitter:description"' -%}
+<!-- Provide twitter:description for jekyll-seo-tag versions prior to 2.9.0. -->
 <meta name="twitter:description" content="{{ page.description | default: site.description }}">
 {% endunless -%}
 <!-- Google / Search Engines -->
