@@ -16,6 +16,13 @@ body {
   display: none !important;     /* hide GitHub header on mobile */
 }
 
+/* Remove Midnight's header spacing when the GitHub header is hidden. */
+@media screen and (max-width: 767px) {
+  .wrapper > section {
+    margin-top: 0;
+  }
+}
+
 
 /* =========================
    Cover image
