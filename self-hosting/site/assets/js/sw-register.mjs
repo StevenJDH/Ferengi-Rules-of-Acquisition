@@ -3,17 +3,21 @@
  *
  * Features:
  * - Registers a service worker using the specified path.
- * - Skips registration for 'localhost' by default, or the host passed via the 'excludeHost' option.
+ * - Skips registration on localhost, 127.0.0.1, and [::1] by default.
+ * - Also skips the host passed via the 'excludeHost' option.
+ * - Supports local testing on any localhost subdomain, such as 'ferengi.localhost'.
  * - Optionally logs service worker lifecycle events, including updates, which is enabled by default.
  */
 
 export function registerServiceWorker(path, options = {}) {
   const {
-    excludeHost = "localhost",
+    excludeHost,
     verbose = true
   } = options;
 
-  if (window.location.hostname === excludeHost) return;
+  const localHosts = ["localhost", "127.0.0.1", "[::1]"];
+  const hostname = window.location.hostname;
+  if (localHosts.includes(hostname) || hostname === excludeHost) return;
   if (!("serviceWorker" in navigator)) return;
 
   let lastWorker = null; // Prevents duplicate tracking.

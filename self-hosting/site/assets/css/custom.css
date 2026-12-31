@@ -2,6 +2,12 @@
    Custom theme tweaks
    ========================= */
 
+/* Match the top of Midnight's gradient to prevent a white strip during iOS overscroll. */
+:root {
+  color-scheme: dark;
+  background-color: #2a2a29;
+}
+
 body {
   font-family: system-ui, sans-serif;
 }

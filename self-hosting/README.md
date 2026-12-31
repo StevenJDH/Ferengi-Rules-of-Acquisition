@@ -18,6 +18,7 @@ In this self-hosting section of the repository, there are two container-based pr
 * Run as a standalone, highly optimized microservice in Kubernetes.
 * Uses Open Graph (OG) tags for various social media platform previews.
 * Install to Desktop and to Apple/Android home screen (A2HS) as a Progressive Web App (PWA).
+* Offline support with automatic service worker updates and versioned caching.
 * Support for browserconfig.xml for Windows tiles and other agents that support it.
 * Structured JSON data for external REST service integration.
 
@@ -27,10 +28,10 @@ In this self-hosting section of the repository, there are two container-based pr
 * make CLI 3+ installed. Windows users can install from [here](https://gnuwin32.sourceforge.net/packages/make.htm), and add the bin folder to the system `PATH`.
 
 ## Usage
-All commands have been crafted to run from the root of the `self-hosting` directory, otherwise, they will fail without adjustments. A makefile has been provided to make, pun intended, working with the projects easier. The essential commands are highlighted below, but please review the makefile for any additional ones of interest.
+All commands have been crafted to run from the root of the `self-hosting` directory, otherwise, they will fail without adjustments. A makefile has been provided to make, pun intended, working with the projects easier. The essential commands are highlighted below, but using `make` or `make help` will show the full command list and their descriptions.
 
 ### Local project
-To spin up the development environment, use the following command:
+To spin up the development environment, use the following commands:
 
 ```bash
 make start # Or 'make start clean=1' to avoid using cached build layers.
@@ -39,10 +40,13 @@ make logs
 
 The website should now be accessible via `http://localhost:4000`. Any changes made to the files in the `site` directory will be reflected in realtime thanks to the live reload feature.
 
-Once finished, run the following command to shutdown the environment:
+> [!TIP]
+> Service worker registration is disabled by default on `localhost`, `127.0.0.1`, and `[::1]`. To test the service worker locally, access the site through a localhost subdomain (e.g., `http://ferengi.localhost:4000`). This requires no changes to the system `hosts` file.
+
+Once finished, run the following command to shut down the environment:
 
 ```bash
-make stop # Or 'make clean' to stop and remove image cache used.
+make stop # Or 'make cleanup' to stop and remove image cache used.
 ```
 
 ### Release project
@@ -52,8 +56,8 @@ To build a production ready release that can be hosted outside GitHub Pages, use
 make release
 ```
 
-> [!IMPORTANT]  
-> When not running on localhost, replace `__GIT_SHA__` in the `site/service-worker.js` file to a new value before building. This is required so that users will cache any new changes made to the site.
+> [!NOTE]
+> Jekyll uses the Git commit SHA to version the service worker's named cache, falling back to the build timestamp when the revision is unavailable. During activation, the service worker removes previous cache versions while preserving caches belonging to other applications on the same origin.
 
 After the release is built, it can be tested with this command:
 
@@ -76,7 +80,7 @@ For production use cases, it is not recommended to pull an image with the `:late
 External REST services that want to integrate with the Ferengi Rules of Acquisition data can do so by consuming the following JSON file endpoint:
 
 ```text
-https://raw.githubusercontent.com/StevenJDH/Ferengi-Rules-of-Acquisition/refs/tags/1.0.0/self-hosting/site/assets/data/rules.json
+https://raw.githubusercontent.com/StevenJDH/Ferengi-Rules-of-Acquisition/refs/tags/1.1.0/self-hosting/site/assets/data/rules.json
 ```
 
 **JSON Schema:**

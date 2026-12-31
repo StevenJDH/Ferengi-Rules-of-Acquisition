@@ -38,7 +38,7 @@ image: /assets/icons/social-preview.png
 
   // SW in root for full scope.
   registerServiceWorker("{{ '/service-worker.js' | relative_url }}", {
-    excludeHost: "localhost",
+    excludeHost: "localhost.localdomain",
     verbose: true
   });
 </script>
